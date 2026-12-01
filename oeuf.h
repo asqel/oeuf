@@ -76,8 +76,9 @@ void oe_hashmap_free_keys(char **keys);
 
 typedef struct {
 	size_t alloc_len; // % OE_BIGINT_ALLOC_INC == 0 && > 0
-	size_t len; // not leading 0s
-	int64_t *parts; // signed for negative carry (ex: 30 - 07)
+	size_t len; // no leading 0s
+	int64_t *parts; // signed for negative carry (ex: 30 - 07) (use only 32bit of value)
+	uint8_t sign; // 1 == <0
 } oe_bigint_t; // unsigned
 
 // returns 1 for alloc errors

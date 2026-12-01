@@ -36,6 +36,8 @@ void oe_bigint_print_hex(oe_bigint_t *self) {
 		printf("0");
 		return ;
 	}
+	if (self->sign)
+		printf("-");
 	int has_printed = 0;
 	fore_each_byte(self, print_byte_hex, &has_printed);
 }
@@ -45,6 +47,8 @@ void oe_bigint_print_bin(oe_bigint_t *self) {
 		printf("0");
 		return ;
 	}
+	if (self->sign)
+		printf("-");
 	int has_printed = 0;
 	fore_each_byte(self, print_byte_bin, &has_printed);
 }
